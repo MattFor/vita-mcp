@@ -5,17 +5,19 @@ use std::collections::{BTreeMap, HashSet};
 use std::fs::{self, File};
 use std::io::Seek;
 use std::path::{Path, PathBuf};
-use std::sync::Arc;
+use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 
 use base64::Engine as _;
 use rmcp::handler::server::common::schema_for_output;
+use rmcp::handler::server::router::tool::ToolRouter;
 use rmcp::handler::server::wrapper::Parameters;
 use rmcp::model::{CallToolResult, ContentBlock, Implementation, JsonObject, ServerCapabilities, ServerConfig};
 use rmcp::service::RequestContext;
 use rmcp::{RoleServer, ServerHandler, tool, tool_handler, tool_router};
 use schemars::{JsonSchema, Schema, SchemaGenerator, json_schema};
 use serde::{Deserialize, Serialize};
+use serde_json::Value;
 use vita_formats::dump::{Dump, Symbols};
 use vita_formats::{Finding, Level, Sfo, Vpk};
 use vita_link::command::{Button, Input, Panel, Side};
@@ -1594,7 +1596,30 @@ impl VitaServer {
 	}
 }
 
-#[tool_handler]
+static ROUTER: LazyLock<ToolRouter<VitaServer>> = LazyLock::new(|| {
+	let mut router = VitaServer::tool_router();
+	for route in router.map.values_mut() {
+		let schemas = [Some(&mut route.attr.input_schema), route.attr.output_schema.as_mut()];
+		for schema in schemas.into_iter().flatten() {
+			Arc::make_mut(schema).values_mut().for_each(drop_rust_formats);
+		}
+	}
+	router
+});
+
+/// `uint64` and the like are not formats of JSON Schema, and some clients refuse a tool that has one.
+fn drop_rust_formats(schema: &mut Value) {
+	match schema {
+		Value::Object(map) => {
+			map.retain(|key, value| key != "format" || !value.as_str().is_some_and(|f| f.starts_with("uint")));
+			map.values_mut().for_each(drop_rust_formats);
+		}
+		Value::Array(list) => list.iter_mut().for_each(drop_rust_formats),
+		_ => {}
+	}
+}
+
+#[tool_handler(router = ROUTER)]
 impl ServerHandler for VitaServer {
 	fn get_info(&self) -> ServerConfig {
 		ServerConfig::new(ServerCapabilities::builder().enable_tools().build())

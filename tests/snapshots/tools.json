@@ -36,7 +36,6 @@
       "properties": {
         "dumps": {
           "description": "How many dumps there are (since that time).",
-          "format": "uint",
           "minimum": 0,
           "type": "integer"
         },
@@ -220,7 +219,6 @@
         "wait_s": {
           "default": 5,
           "description": "Seconds between the start and the screenshot.",
-          "format": "uint8",
           "maximum": 30,
           "minimum": 0,
           "type": "integer"
@@ -268,7 +266,6 @@
         },
         "size": {
           "description": "Bytes sent to the console.",
-          "format": "uint64",
           "minimum": 0,
           "type": "integer"
         },
@@ -366,7 +363,6 @@
         },
         "size": {
           "description": "Size in bytes.",
-          "format": "uint64",
           "minimum": 0,
           "type": "integer"
         }
@@ -408,7 +404,6 @@
             },
             "to_x": {
               "description": "For a swipe: where the finger is at the end of hold_ms, from the left edge.",
-              "format": "uint16",
               "maximum": 959,
               "minimum": 0,
               "type": [
@@ -418,7 +413,6 @@
             },
             "to_y": {
               "description": "For a swipe: where the finger is at the end of hold_ms, from the top edge.",
-              "format": "uint16",
               "maximum": 543,
               "minimum": 0,
               "type": [
@@ -428,14 +422,12 @@
             },
             "x": {
               "description": "From the left edge.",
-              "format": "uint16",
               "maximum": 959,
               "minimum": 0,
               "type": "integer"
             },
             "y": {
               "description": "From the top edge.",
-              "format": "uint16",
               "maximum": 543,
               "minimum": 0,
               "type": "integer"
@@ -481,7 +473,6 @@
             "hold_ms": {
               "default": 100,
               "description": "How long to hold all of it, in milliseconds.",
-              "format": "uint32",
               "maximum": 5000,
               "minimum": 20,
               "type": "integer"
@@ -519,7 +510,6 @@
             "wait_ms": {
               "default": 100,
               "description": "Pause after the release, in milliseconds. A step with nothing to hold only pauses.",
-              "format": "uint32",
               "maximum": 10000,
               "minimum": 0,
               "type": "integer"
@@ -533,14 +523,12 @@
           "properties": {
             "x": {
               "description": "0 is left, 255 is right.",
-              "format": "uint8",
               "maximum": 255,
               "minimum": 0,
               "type": "integer"
             },
             "y": {
               "description": "0 is up, 255 is down.",
-              "format": "uint8",
               "maximum": 255,
               "minimum": 0,
               "type": "integer"
@@ -583,7 +571,6 @@
       "properties": {
         "steps": {
           "description": "Number of steps.",
-          "format": "uint",
           "minimum": 0,
           "type": "integer"
         }
@@ -656,7 +643,6 @@
         "offset": {
           "default": 0,
           "description": "How many entries to skip: the next_offset of the reply before.",
-          "format": "uint",
           "minimum": 0,
           "type": "integer"
         },
@@ -699,7 +685,6 @@
             },
             "size": {
               "description": "Size in bytes (0 for folders).",
-              "format": "uint64",
               "minimum": 0,
               "type": "integer"
             }
@@ -724,7 +709,6 @@
         },
         "next_offset": {
           "description": "Set when there are more: pass it as `offset`.",
-          "format": "uint",
           "minimum": 0,
           "type": [
             "integer",
@@ -737,7 +721,6 @@
         },
         "total": {
           "description": "How many entries the folder has.",
-          "format": "uint",
           "minimum": 0,
           "type": "integer"
         }
@@ -813,14 +796,12 @@
         "max_bytes": {
           "default": 16384,
           "description": "Most bytes to return.",
-          "format": "uint32",
           "maximum": 65536,
           "minimum": 1,
           "type": "integer"
         },
         "offset": {
           "description": "First byte to return.",
-          "format": "uint64",
           "minimum": 0,
           "type": [
             "integer",
@@ -849,7 +830,6 @@
       "properties": {
         "next_offset": {
           "description": "Pass this as `offset` to go on. Below `size`, there is more now.",
-          "format": "uint64",
           "minimum": 0,
           "type": "integer"
         },
@@ -862,7 +842,6 @@
         },
         "offset": {
           "description": "First byte of this part.",
-          "format": "uint64",
           "minimum": 0,
           "type": "integer"
         },
@@ -872,7 +851,6 @@
         },
         "size": {
           "description": "Size of the whole file in bytes.",
-          "format": "uint64",
           "minimum": 0,
           "type": "integer"
         },
@@ -909,14 +887,12 @@
         "max_bytes": {
           "default": 16384,
           "description": "Most bytes to return.",
-          "format": "uint32",
           "maximum": 65536,
           "minimum": 1,
           "type": "integer"
         },
         "offset": {
           "description": "First byte to return.",
-          "format": "uint64",
           "minimum": 0,
           "type": [
             "integer",
@@ -945,7 +921,6 @@
       "properties": {
         "next_offset": {
           "description": "Pass this as `offset` to go on. Below `size`, there is more now.",
-          "format": "uint64",
           "minimum": 0,
           "type": "integer"
         },
@@ -958,7 +933,6 @@
         },
         "offset": {
           "description": "First byte of this part.",
-          "format": "uint64",
           "minimum": 0,
           "type": "integer"
         },
@@ -968,7 +942,6 @@
         },
         "size": {
           "description": "Size of the whole file in bytes.",
-          "format": "uint64",
           "minimum": 0,
           "type": "integer"
         },
@@ -1213,7 +1186,6 @@
         },
         "size": {
           "description": "Size in bytes.",
-          "format": "uint64",
           "minimum": 0,
           "type": "integer"
         }
