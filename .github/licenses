@@ -1,0 +1,56 @@
+#!/bin/sh
+# Writes the licences of all crates inside the programs to one file, for the packages and the release.
+#
+#   .github/licenses OUT [cargo tree option]...   run in the repo
+set -eu
+[ $# -ge 1 ] || {
+    echo "usage: $0 OUT [cargo tree option]..." >&2
+    exit 2
+}
+out=$1
+shift
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+
+# Every system's crates, so that one file serves all packages. It downloads those that are missing.
+cargo tree --locked --target all -e normal,no-proc-macro --prefix none --format '{p}|{l}' "$@" >"$work/tree"
+# A crate with a path is one of ours, under LICENSE.
+sed -e 's/ (\*)$//' -e '/^$/d' -e '/ (\//d' -e '/ ([A-Z]:/d' -e 's/ (proc-macro)//' "$work/tree" | sort -u >"$work/crates"
+{
+    echo 'These programs are compiled from the packages below, with the Rust standard library (MIT OR Apache-2.0,'
+    echo 'Copyright The Rust Project Contributors) and, on Linux, some of them with musl (MIT, Copyright 2005-2020 Rich'
+    echo 'Felker, et al.). The source code of a package is at https://crates.io/crates/NAME/VERSION. The licence texts'
+    echo 'follow the list.'
+    echo
+    while IFS='|' read -r crate licence; do
+        name=${crate% v*} version=${crate##* v}
+        set -- "${CARGO_HOME:-$HOME/.cargo}"/registry/src/*/"$name-$version"
+        [ -d "$1" ] || {
+            echo "licenses: no source of $crate" >&2
+            exit 1
+        }
+        find "$1" -type f ! -name '*.rs' \( -iname 'licen[sc]e*' -o -iname 'copying*' -o -iname 'copyright*' \
+            -o -iname 'notice*' -o -iname 'unlicense*' -o -iname 'ofl*' -o -iname 'ufl*' \) | sort >"$work/found"
+        if [ -s "$work/found" ]; then
+            echo "$name $version: $licence"
+        else
+            authors=$(awk '/^authors = /{a = 1} a {print} a && /\]/{exit}' "$1/Cargo.toml" | tr -d '\n' | tr -s ' ')
+            authors=${authors#authors = }
+            echo "$name $version: $licence. It has no licence file. Authors: ${authors:-not named}"
+        fi
+        while read -r file; do
+            # The same text often comes with many crates.
+            id=$(cksum <"$file" | tr ' ' -)
+            echo "$name $version" >>"$work/$id.crates"
+            cp "$file" "$work/$id.text"
+        done <"$work/found"
+    done <"$work/crates"
+    for text in "$work"/*.text; do
+        printf '\n%s\n' '================================================================================'
+        sort -u "${text%.text}.crates"
+        printf '%s\n\n' '--------------------------------------------------------------------------------'
+        tr -d '\r' <"$text"
+    done
+} >"$work/out"
+mkdir -p "$(dirname "$out")"
+cp "$work/out" "$out"

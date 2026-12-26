@@ -1,0 +1,48 @@
+[package]
+name = "vita-mcp"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.88"
+description = "MCP server that lets AI agents use a PlayStation Vita: deploy homebrew, screenshots, input, logs, crash dumps and files."
+license = "MIT"
+authors = ["MattFor <mattfor@relaxy.xyz>"]
+repository = "https://github.com/MattFor/vita-mcp"
+readme = "README.md"
+keywords = ["mcp", "mcp-server", "ps-vita", "homebrew", "ai-agents"]
+categories = ["command-line-utilities", "development-tools"]
+
+[package.metadata.binstall]
+# The archives of a GitHub release: static musl programs, which binstall also takes on glibc systems.
+pkg-url = "{ repo }/releases/download/v{ version }/{ name }-{ target }-v{ version }{ archive-suffix }"
+bin-dir = "{ name }-{ target }-v{ version }/{ bin }{ binary-ext }"
+pkg-fmt = "tgz"
+
+[dependencies]
+base64 = "0.23"
+rmcp = { version = "3.17.0", default-features = false, features = ["macros", "server", "transport-io"] }
+schemars = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tempfile = "3"
+tokio = { version = "1", features = ["io-std", "macros", "rt", "time"] }
+# The driver, from a checkout beside this one until its crates are on crates.io.
+vita-formats = { path = "../vita-driver/crates/vita-formats", version = "0.0.0", features = ["install"] }
+vita-link = { path = "../vita-driver/crates/vita-link", version = "0.0.0" }
+# Client side only: talk to the daemon when it runs, otherwise open the console directly.
+vitad = { path = "../vita-driver/crates/vitad", version = "0.0.0", default-features = false }
+
+[dev-dependencies]
+flate2 = "1.1"
+rawzip = "0.5.3"
+rmcp = { version = "3.17.0", default-features = false, features = ["client", "transport-child-process"] }
+tokio = { version = "1", features = ["io-util", "macros", "process", "rt", "rt-multi-thread"] }
+vita-link = { path = "../vita-driver/crates/vita-link", features = ["sim"] }
+vitad = { path = "../vita-driver/crates/vitad", default-features = false, features = ["daemon", "sim"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"
