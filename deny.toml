@@ -22,8 +22,6 @@ confidence-threshold = 0.9
 [bans]
 multiple-versions = "warn"
 wildcards = "deny"
-# The driver's path dependencies are not wildcards.
-allow-wildcard-paths = true
 
 [sources]
 unknown-registry = "deny"

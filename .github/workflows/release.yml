@@ -12,7 +12,6 @@ permissions:
 env:
   CARGO_TERM_COLOR: always
 
-# Needs the driver crates from crates.io: the manifest names them by version, not by path, and has no publish = false.
 jobs:
   ci:
     uses: ./.github/workflows/ci.yml

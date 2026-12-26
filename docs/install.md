@@ -24,11 +24,9 @@ is no daemon.
 
 ## Building and testing
 
-Build with Rust 1.88 or newer. The crates of [vita-driver](https://github.com/MattFor/vita-driver) are not on crates.io
-yet, so clone it beside this repository:
+Build with Rust 1.88 or newer:
 
 ```sh
-git clone https://github.com/MattFor/vita-driver
 git clone https://github.com/MattFor/vita-mcp
 cd vita-mcp
 cargo build --release

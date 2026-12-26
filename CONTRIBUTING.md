@@ -4,7 +4,10 @@ Bug reports and reports from real consoles help as much as code: the issue forms
 
 ## Building
 
-Rust 1.88 or newer, and a checkout of [vita-driver](https://github.com/MattFor/vita-driver) beside this repository.
+Rust 1.88 or newer.
+
+To work on [vita-driver](https://github.com/MattFor/vita-driver) at the same time, clone it beside this repository and
+build with `--config 'patch.crates-io.vita-link.path="../vita-driver/crates/vita-link"'`, one for each crate.
 
 ```sh
 cargo build
@@ -39,6 +42,4 @@ in `ux0:data/vita-mcp-test`. Never add a test that probes limits on hardware: pu
 ## Releasing
 
 To rehearse a release, run `release.yml` by hand (Actions ▸ Release ▸ Run workflow): it builds every leg and publishes
-nothing. That works only once the crates of vita-driver are on crates.io and `Cargo.toml` names them without a `path`.
-Until then, the workflow has no driver beside it and the build stops, and each release of vita-driver needs its new
-version in `Cargo.toml` and `Cargo.lock` here.
+nothing.

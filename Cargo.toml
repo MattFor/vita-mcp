@@ -25,19 +25,18 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tempfile = "3"
 tokio = { version = "1", features = ["io-std", "macros", "rt", "time"] }
-# The driver, from a checkout beside this one until its crates are on crates.io.
-vita-formats = { path = "../vita-driver/crates/vita-formats", version = "0.0.0", features = ["install"] }
-vita-link = { path = "../vita-driver/crates/vita-link", version = "0.0.0" }
+vita-formats = { version = "1.0.0", features = ["install"] }
+vita-link = "1.0.0"
 # Client side only: talk to the daemon when it runs, otherwise open the console directly.
-vitad = { path = "../vita-driver/crates/vitad", version = "0.0.0", default-features = false }
+vitad = { version = "1.0.0", default-features = false }
 
 [dev-dependencies]
 flate2 = "1.1"
 rawzip = "0.5.3"
 rmcp = { version = "3.17.0", default-features = false, features = ["client", "transport-child-process"] }
 tokio = { version = "1", features = ["io-util", "macros", "process", "rt", "rt-multi-thread"] }
-vita-link = { path = "../vita-driver/crates/vita-link", features = ["sim"] }
-vitad = { path = "../vita-driver/crates/vitad", default-features = false, features = ["daemon", "sim"] }
+vita-link = { version = "1.0.0", features = ["sim"] }
+vitad = { version = "1.0.0", default-features = false, features = ["daemon", "sim"] }
 
 [lints.rust]
 unsafe_code = "forbid"
