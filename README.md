@@ -7,6 +7,8 @@
 
 MCP server that lets AI agents use a PlayStation Vita: deploy homebrew, screenshots, input, logs, crash dumps and files.
 
+![Four questions to an agent with a simulated console: its files, a crash, a log, and a refused change of a system file](docs/images/showcase.png)
+
 ## Features
 
 - `deploy` installs a `.vpk`, or replaces single files such as `eboot.bin`. It starts the application, waits, and returns
