@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- When a replaced file has a leftover `NAME.vita-old` of an earlier cut replace, that copy is kept as `NAME.vita-old-1`.
+  Before, it was deleted.
+
 ## [1.0.0] - 21:05 CET 26-12-2026
 
 First release.
