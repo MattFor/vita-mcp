@@ -1,6 +1,6 @@
 [package]
 name = "vita-mcp"
-version = "0.0.0"
+version = "1.0.0"
 edition = "2024"
 rust-version = "1.88"
 description = "MCP server that lets AI agents use a PlayStation Vita: deploy homebrew, screenshots, input, logs, crash dumps and files."

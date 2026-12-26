@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [1.0.0] - 21:05 CET 26-12-2026
 
 First release.
 
@@ -17,3 +17,5 @@ First release.
 - A `target` is a serial device or a private IPv4 address. Host names and public addresses are refused.
 - Every call ends before a 60 s client timeout, or reports progress. A cancelled call frees the console.
 - A `vita` skill for agents.
+
+[1.0.0]: https://github.com/MattFor/vita-mcp/releases/tag/v1.0.0
