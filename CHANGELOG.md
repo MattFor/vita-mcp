@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [1.0.1] - 03:00 CET 27-12-2026
 
 ### Fixed
 
@@ -25,4 +25,5 @@ First release.
 - Every call ends before a 60 s client timeout, or reports progress. A cancelled call frees the console.
 - A `vita` skill for agents.
 
+[1.0.1]: https://github.com/MattFor/vita-mcp/releases/tag/v1.0.1
 [1.0.0]: https://github.com/MattFor/vita-mcp/releases/tag/v1.0.0
