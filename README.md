@@ -7,7 +7,9 @@
 
 MCP server that lets AI agents use a PlayStation Vita: deploy homebrew, screenshots, input, logs, crash dumps and files.
 
-![Four questions to an agent with a simulated console: its files, a crash, a log, and a refused change of a system file](docs/images/showcase.png)
+![Three questions to an AI agent with a simulated console: the cause of a crash with its source line, the text of a log, and a refused change of a system file](docs/images/showcase.png)
+
+[vita.mattfor.com](https://vita.mattfor.com/ai-agents/) shows how to connect an agent.
 
 ## Features
 
