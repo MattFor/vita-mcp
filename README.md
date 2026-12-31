@@ -25,7 +25,7 @@ MCP server that lets AI agents use a PlayStation Vita: deploy homebrew, screensh
   Kernel plugins pass only with `accept_findings`, and the answer names them.
 - USB or Wi-Fi, shared with the drive and the other programs of vita-driver.
 
-PlayStation and PS Vita are trademarks of Sony Interactive Entertainment. This project is not affiliated with or endorsed
+PlayStation and PS Vita are trademarks of [Sony Interactive Entertainment](https://sonyinteractive.com/en/). This project is not affiliated with or endorsed
 by Sony.
 
 ### What does not work yet
