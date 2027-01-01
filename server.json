@@ -3,6 +3,7 @@
   "name": "io.github.MattFor/vita-mcp",
   "description": "Lets AI agents use a PlayStation Vita: deploy homebrew, screenshots, input, logs, crashes, files",
   "title": "Vita MCP",
+  "websiteUrl": "https://vita.mattfor.com",
   "repository": {
     "url": "https://github.com/MattFor/vita-mcp",
     "source": "github"
