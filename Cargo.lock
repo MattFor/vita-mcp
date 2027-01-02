@@ -1100,9 +1100,9 @@ dependencies = [
 
 [[package]]
 name = "vita-fs"
-version = "1.0.1"
+version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7f759c829bbb11f4ce8e5bf7f6a47ec62f6577e6e1ad67ad3eca25ae9212490f"
+checksum = "e78c9861fd020352467f79911751416d156932472cc9c6fcfdd9ca73ae8ea067"
 dependencies = [
  "fuser",
  "libc",
@@ -1113,9 +1113,9 @@ dependencies = [
 
 [[package]]
 name = "vita-link"
-version = "1.0.1"
+version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0a7a34f8c4ff0c90cd3c5f6f5205297c6392426ace9d9bf6fdf24e7108d8ef43"
+checksum = "19562cf7f1436f660edc5935b1be4d5da2457c52952346c1947e4346661732f3"
 dependencies = [
  "futures-core",
  "nusb",
@@ -1146,9 +1146,9 @@ dependencies = [
 
 [[package]]
 name = "vitad"
-version = "1.0.1"
+version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "93758cf94f2af563d558ff5f7d1debaa90334bb0cb786ace4a7015434547091f"
+checksum = "d0ccd0f1944a5654d1e89f36045e03cebdae722dc39493c0481a54d5c53acf7a"
 dependencies = [
  "env_logger",
  "log",
