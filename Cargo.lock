@@ -1113,9 +1113,9 @@ dependencies = [
 
 [[package]]
 name = "vita-link"
-version = "1.0.1"
+version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0a7a34f8c4ff0c90cd3c5f6f5205297c6392426ace9d9bf6fdf24e7108d8ef43"
+checksum = "19562cf7f1436f660edc5935b1be4d5da2457c52952346c1947e4346661732f3"
 dependencies = [
  "futures-core",
  "nusb",
